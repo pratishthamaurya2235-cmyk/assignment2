@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<!-- saved from url=(0038)http://127.0.0.1:5500/ASSIGNMENT2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <!-- Internal CSS -->
+    <style>
+
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #214eaa;
+            color: white;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h3 {
+            font-size: 18px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .navbar ul li a:hover {
+            color: #ffb28c;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 35px 25px;
+            min-height: 190px;
+        }
+
+        .hero-content h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .hero-content h2 {
+            font-size: 32px;
+            color: #e8795d;
+            margin-bottom: 12px;
+        }
+
+        .hero-content p {
+            font-size: 12px;
+        }
+
+        /* Profile Illustration */
+        .profile {
+            width: 145px;
+            height: 145px;
+            background-color: #c9ddf9;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .avatar {
+            position: relative;
+            width: 90px;
+            height: 125px;
+        }
+
+        .face {
+            position: absolute;
+            background: #f1c3a6;
+            width: 52px;
+            height: 62px;
+            border-radius: 40% 40% 45% 45%;
+            top: 20px;
+            left: 19px;
+            z-index: 2;
+        }
+
+        .hair {
+            position: absolute;
+            width: 58px;
+            height: 37px;
+            background: #283b50;
+            border-radius: 17px 17px 8px 8px;
+            top: 12px;
+            left: 16px;
+            z-index: 3;
+        }
+
+        .neck {
+            position: absolute;
+            width: 22px;
+            height: 25px;
+            background: #eab596;
+            top: 76px;
+            left: 34px;
+        }
+
+        .shirt {
+            position: absolute;
+            width: 85px;
+            height: 52px;
+            background: white;
+            top: 91px;
+            left: 3px;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .tie {
+            position: absolute;
+            top: 88px;
+            left: 37px;
+            width: 15px;
+            height: 43px;
+            background: #b64050;
+            clip-path: polygon(50% 0, 100% 15%, 70% 100%,
+                             30% 100%, 0 15%);
+            z-index: 2;
+        }
+
+        /* Common Section */
+        .section {
+            padding: 15px 25px;
+        }
+
+        .section h2 {
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        /* About Me */
+        .about p {
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            gap: 12px;
+            padding: 0 10px;
+        }
+
+        .skill-card {
+            background-color: #214eaa;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 5px;
+            flex: 1;
+        }
+
+        .skill-card h3 {
+            font-size: 14px;
+        }
+
+        .skill-card p {
+            font-size: 11px;
+        }
+
+        /* Projects Section */
+        .project-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .project-card {
+            background-color: white;
+            width: 65%;
+            min-height: 110px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+        }
+
+        .project-card h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            font-size: 11px;
+        }
+
+        /* Contact Section */
+        .contact form {
+            background-color: white;
+            width: 320px;
+            max-width: 100%;
+            margin: auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .contact label {
+            font-size: 11px;
+        }
+
+        .contact input,
+        .contact textarea {
+            padding: 8px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            font-size: 11px;
+            width: 100%;
+        }
+
+        .contact textarea {
+            resize: vertical;
+        }
+
+        .contact button {
+            background-color: #214eaa;
+            color: white;
+            padding: 9px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .contact button:hover {
+            background-color: #163778;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #214eaa;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 11px;
+        }
+
+        /* Back To Top Button */
+        .top-button {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background-color: #214eaa;
+            color: white;
+            text-decoration: none;
+            padding: 8px;
+            font-size: 10px;
+            border-radius: 3px;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 600px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .navbar ul {
+                gap: 12px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .hero-content h2 {
+                font-size: 25px;
+            }
+
+            .skills-container {
+                flex-direction: column;
+            }
+
+            .project-card {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h3>My Portfolio</h3>
+
+            <ul>
+                <li><a href="http://127.0.0.1:5500/ASSIGNMENT2.html#about">About</a></li>
+                <li><a href="http://127.0.0.1:5500/ASSIGNMENT2.html#skills">Skills</a></li>
+                <li><a href="http://127.0.0.1:5500/ASSIGNMENT2.html#projects">Projects</a></li>
+                <li><a href="http://127.0.0.1:5500/ASSIGNMENT2.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hi, I am</h1>
+            <h2>Full Stack Developer</h2>
+            <p>Building modern websites with creativity and technology.</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">
+                <div class="hair"></div>
+                <div class="face"></div>
+                <div class="neck"></div>
+                <div class="shirt"></div>
+                <div class="tie"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section class="about section" id="about">
+        <h2>About Me</h2>
+        <p>
+            Hello! I am Pratishtha Maurya, a passionate and enthusiastic Full Stack Developer.
+            I enjoy creating beautiful, responsive and user-friendly websites.
+            I have knowledge of HTML, CSS and JavaScript. I love learning
+            new technologies and improving my programming skills.
+            My goal is to become a professional web developer and build
+            useful digital solutions.
+        </p>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills section" id="skills">
+        <h2>My Skills</h2>
+
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>HTML</h3>
+                <p>Beginner</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>CSS</h3>
+                <p>Beginner</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>JavaScript</h3>
+                <p>Learning</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects section" id="projects">
+        <h2>My Projects</h2>
+
+        <div class="project-container">
+            <div class="project-card">
+                <h3>Project 1</h3>
+                <p>A simple HTML and CSS webpage.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>Project 2</h3>
+                <p>Another responsive web development project.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Me -->
+    <section class="contact section" id="contact">
+        <h2>Contact Me</h2>
+
+        <form action="mailto:your-email@example.com" method="post" enctype="text/plain">
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="Name" placeholder="Enter your name" required="">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="Email" placeholder="Enter your email" required="">
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="Message" placeholder="Write your message" rows="3" required=""></textarea>
+
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 My Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Back To Top -->
+    <a href="http://127.0.0.1:5500/ASSIGNMENT2.html#top" class="top-button">Back To Top</a>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
